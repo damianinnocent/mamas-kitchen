@@ -1,89 +1,385 @@
-body {
-    background-color: #fff8f0;
-    color: #1a1a1a;
-    font-family: 'Inter', Arial, Arial, sans-serif;
-    font-size: 1rem;
-    line-height: 1.6;
-    box-sizing: border-box;
+/* ============================================================
+   Mama's Kitchen: Week 3 stylesheet
+   Only what we've learnt so far: selectors, colours, fonts,
+   text, the box model, display, box-sizing and units.
+   Layout (side by side, columns) comes in Week 4 with Flexbox.
+
+   Mama's colours
+     Red (brand)    #c0392b
+     Dark red       #8b2a1f
+     Cream          #fff8f0
+     White          #ffffff
+     Ink (text)     #1a1a1a
+     Grey (muted)   #6b7280
+     Border         #ece3d4
+     Gold           #d4a574
+   ============================================================ */
+
+
+/* 1. The whole page (Saturday: colours, fonts, text) */
+
+* {
+  box-sizing: border-box;        /* Sunday: padding stays inside the width */
 }
+ .hero {
+    padding: 4rem 1.5rem;
+    border-radius: 18px;
+    background-image: 
+    linear-gradient(rgba(26, 26, 26, 0.65),
+    rgba(26, 26, 26, 0.65)),
+    url("images/hero-home.jpg");
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    text-align: center;
+ }
+
+ .hero h2 {
+    color: #ffffff;
+ }
+ .hero p {
+    color: #ffffff;
+ }
+
+ .hero .eyebrow {
+    color: #d4a574;
+ }
+ .btn-outline {
+    border: 2px solid #ffffff;
+    background-color: transparent;
+ }
+
+ .btn-outline:hover {
+    background-color: #ffffff;
+    color: #1a1a1a;
+ }
+
+
+.btn:hover,
+button:hover {
+  background-color: #8b2a1f;
+}
+
+nav a:hover {
+  color: #c0392b;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #c0392b;
+  border-color: #c0392b;
+}
+
+blockquote::after {
+    content: "\201D"; /* Unicode for right double quotation mark */
+    display: block;
+    height: 2rem;
+    font-size: 3rem;
+    font-style: normal;
+    font-family: "Playfair Display", Georgia, serif;
+    line-height: 1;
+    color: #c0392b;
+}
+.dish:hover {
+    border-color: #c0392b;
+}
+
+body {
+  margin: 0;
+  background-color: #fff8f0;
+  color: #1a1a1a;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;               /* Sunday: never wider than its box */
+}
+
+
+/* 2. Headings and text */
 
 h1,
 h2,
 h3,
 h4 {
-    font-family: "inter", Arial, sans-serif;
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.2;
 }
-/* p {
-    color: #6b7280;
-}   
+
+h2 {
+  font-size: 2.25rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+h4 {
+  font-size: 1.2rem;
+  margin: 0.75rem 0 0.25rem;
+}
+
+p {
+  color: #6b7280;
+}
 
 a {
-    color: #c0392b;
-    text-decoration: none;
-} */
+  color: #c0392b;
+  font-weight: 600;
+}
+
+
+/* 3. The small labels above headings */
 
 .eyebrow {
-    color:#c0392b;
-    font-size: 0.85rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+  margin-bottom: 0;
+  color: #c0392b;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
 }
 
-.btn {
-    display: inline-block;
-    padding: 12px 24px;
-    border: none;
-    font-family: "inter", Arial, sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
-    margin: 0.5rem 0.5rem 0 0;
-    border-radius: 10px;
-    background-color: #c0392b;
-    color: #ffffff;
-    text-decoration: none;
-}
 
-header{
-    background-color: #ffffff;
-    padding: 1rem;
-    border-bottom: 1px solid #ece3d4;
-    text-align: center;
-}
+/* 4. Header and navigation */
 
-nav ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-nav li {
-    display: inline-block;
-    margin-right: 0.75rem;
+header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #ece3d4;
+  padding: 1rem;
+  text-align: center;
 }
 
 header h1 {
-    color: #c0392b;
+  margin: 0.25rem 0 0.5rem;
+  color: #c0392b;
+  font-size: 2rem;
+}
+
+nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav li {
+  display: inline-block;         /* Sunday: side by side, but still a box */
+  margin: 0 0.75rem;
 }
 
 nav a {
-    color: #1a1a1a;
-    text-decoration: none;
+  color: #1a1a1a;
+  text-decoration: none;
 }
+
+
+/* 5. The main column */
+
+main {
+  max-width: 900px;
+  margin: 0 auto;                /* Sunday: centres the column */
+  padding: 2rem 1rem;
+}
+
+section {
+  margin-bottom: 3rem;
+}
+
+
+/* 6. Buttons */
+
+.btn,
+button {
+  display: inline-block;
+  margin: 0.5rem 0.5rem 0 0;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  background-color: #c0392b;
+  color: #ffffff;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+
+/* 7. Dish cards (Sunday: the box model) */
 
 .dish {
-    background-color: #ffffff;
-    padding: 1.5rem;
-    border: 1px solid #ece3d4;
-    border-radius: 15px;
-    margin-bottom: 2.5rem;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid #ece3d4;
+  border-radius: 18px;
+  background-color: #ffffff;
 }
 
-.dish img{
-    border-radius: 10px;
+.dish img {
+  border-radius: 10px;
 }
 
-.dish strong{
-    font-size: 1.1rem;
-    color: #c0392b;
+.dish strong {
+  color: #c0392b;
+  font-size: 1.1rem;
+}
+
+
+/* 8. The guest quote */
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.5rem;
+  border-left: 4px solid #c0392b;
+  background-color: #ffffff;
+  font-style: italic;
+}
+
+blockquote p {
+  color: #1a1a1a;
+  font-size: 1.15rem;
+}
+
+
+/* 9. The booking form */
+
+form {
+  margin-bottom: 2rem;
+  padding: 2rem;
+  border: 1px solid #ece3d4;
+  border-radius: 18px;
+  background-color: #ffffff;
+}
+
+label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 10px;
+  border: 1px solid #ece3d4;
+  border-radius: 10px;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 1rem;
+}
+
+.hint {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+}
+
+fieldset {
+  margin-top: 1rem;
+  border: 1px solid #ece3d4;
+  border-radius: 10px;
+}
+
+/* Radios and the checkbox: a class + an element beats an element alone */
+.choice input {
+  display: inline-block;
+  width: auto;
+}
+
+.choice label {
+  display: inline-block;
+  margin-right: 1rem;
+}
+
+
+/* 10. The opening hours panel */
+
+aside {
+  padding: 2rem;
+  border-radius: 18px;
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+aside h3 {
+  margin-top: 0;
+}
+
+aside p,
+aside li {
+  color: #d1d5db;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  padding-bottom: 0.5rem;
+  color: #d4a574;
+  font-weight: 600;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #333333;
+  text-align: left;
+}
+
+
+/* 11. Footer (stacked for now: the columns come in Week 4) */
+
+footer {
+  margin-top: 3rem;
+  padding: 3rem 1rem 2rem;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  text-align: center;
+}
+
+footer strong {
+  color: #c0392b;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.75rem;
+}
+
+footer h2 {
+  margin: 2rem 0 0.5rem;
+  color: #ffffff;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+footer p,
+footer li {
+  color: #d1d5db;
+}
+
+footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+footer li {
+  margin-bottom: 0.5rem;
+}
+
+footer a {
+  color: #d1d5db;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.copyright {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #333333;
 }

@@ -1,77 +1,198 @@
-MAMA'S KITCHEN, WEEK 3: THE LOOK
-================================
-Week 3 is CSS. The words are already on your pages. This file is
-Mama's design: her colours, her fonts, and the classes to add.
+MAMA'S KITCHEN, WEEK 4: LAYOUT AND PHONES
+==========================================
+Week 4 is layout. Until now everything on Mama's site sat in one
+long stack. This week things go side by side, and the site works
+on a phone.
 
-Keep working in your OWN Mama's Kitchen folder (it's the one on
-GitHub). Copy in styles.css and this file. If your menu.html or
-reservations.html isn't finished, copy that page from this pack too.
+Keep working in your OWN Mama's Kitchen folder (the one on GitHub).
+From this pack, copy in:
+  - the four new photos in images/ (hero-home.jpg, hero-about.jpg,
+    hero-menu.jpg, hero-reserve.jpg)
+  - this file
+If your Week 3 styles.css or any page isn't finished, copy that
+file from this pack too. It's the finished Week 3 version.
 
-
-================================
-1. MAMA'S COLOURS
-================================
-  Red (her brand)     #c0392b   main heading, labels, prices, buttons
-  Dark red            #8b2a1f   (spare, for later)
-  Cream               #fff8f0   the page background
-  White               #ffffff   cards, the form, the header
-  Ink                 #1a1a1a   normal text, the dark panel, the footer
-  Grey                #6b7280   paragraphs
-  Border              #ece3d4   thin lines around cards and boxes
-  Gold                #d4a574   small headings in the footer
+Flexbox works on a box and the boxes DIRECTLY inside it. So this
+week you add a few wrapper <div>s and classes to your HTML.
+Everything is listed below, page by page.
 
 
 ================================
-2. MAMA'S FONTS
+1. EVERY PAGE (Sunday, then homework)
 ================================
-  Headings (h1 to h4):  Playfair Display   (backup: Georgia, serif)
-  Everything else:      Inter              (backup: Arial, sans-serif)
+  The footer: wrap the four groups in <div>s, and wrap those four
+  in one <div class="footer-cols">. The copyright line stays
+  outside, at the bottom:
 
-  Both are free from Google Fonts: fonts.google.com
-  Inter: weights 400 and 600.  Playfair Display: weight 700.
-  The <link> Google gives you goes in the <head> of ALL FOUR pages,
-  above your own styles.css link.
+    <footer>
+      <div class="footer-cols">
+        <div>   "Mama's Kitchen" + the sentence under it   </div>
+        <div>   Visit + its list                           </div>
+        <div>   Explore + its list                         </div>
+        <div>   Follow + its list                          </div>
+      </div>
+      <p class="copyright">...</p>
+    </footer>
 
-
-================================
-3. CLASSES TO ADD (Saturday)
-================================
-  class="eyebrow"  on the small label paragraphs above headings:
-      Home:  "Est. 2004 · West African kitchen", "Our story",
-             "Signature dishes"
-      About: "Our story", "What we believe"
-      Menu:  "Rice dishes", "Soups & swallows", "Grills & proteins",
-             "Drinks"
-
-  class="btn"      on the links that should look like buttons:
-      Home:  "See the menu", "Reserve a table" (both of them),
-             "Read our full story"
-      About: "Reserve a table"
-
-  class="dish"     on every dish box (the <div> around each dish):
-      Home:  the 3 signature dishes
-      Menu:  all 18 dishes
-
-  class="choice"   on the booking form (Sunday):
-      the <fieldset> with the two radio buttons, and the <div>
-      around the SMS reminder checkbox
-
-  class="hint"     on the "Up to 12. For bigger groups, call us." line
+  The header: NO change to the HTML. The logo, the h1 and the nav
+  are already three boxes inside <header>.
 
 
 ================================
-4. SIZES AND SPACING (Sunday)
+2. HOME PAGE: index.html
 ================================
-  Page text          1rem, line height 1.6
-  h2 / h3 / h4       2.25rem / 1.5rem / 1.2rem
-  Small labels       0.85rem, capitals, letter-spacing 2px
-  Main column        no wider than 900px, centred
-  Cards and form     padding 1.5rem to 2rem, rounded corners 18px
-  Buttons            padding 12px 24px, rounded corners 10px
+  Saturday
+  - The first section (Est. 2004 ... Reserve a table):
+        <section class="hero">
+  - The second "Reserve a table" link in that section gets a
+    second class:   class="btn btn-outline"
+  - The three dish cards: wrap all three in
+        <div class="dishes"> ... </div>
+  - The labels at the bottom of each card. Change
+        <p><em>Signature</em></p>
+    to
+        <p class="tag">Signature</p>
+    and the same for "Chef's pick" and "Street food".
+
+  Sunday
+  - The story section (Mama's photo + the text):
+        <section class="story">
+    Leave the <img> where it is, and wrap EVERYTHING after it
+    (eyebrow, h2, the paragraphs, the button) in
+        <div class="story-text"> ... </div>
+  - The numbers list:   <ul class="numbers">
 
 
 ================================
-5. A CHANGE FROM MAMA (Saturday)
+3. ABOUT PAGE: about.html (homework)
 ================================
-Mama now opens at 11:00 on Fridays.
-Change Friday's hours to: 11:00 to 12:00 AM
+  - The first section (Our story / Twenty years...):
+        <section class="hero hero-about">
+  - The second section (the paragraphs + Mama's photo):
+        <section class="story">
+    Wrap the three paragraphs in <div class="story-text">.
+    The <figure> stays after it.
+
+
+================================
+4. MENU PAGE: menu.html (homework)
+================================
+  - In each of the four sections (Rice, Soups, Grills, Drinks),
+    wrap the dish cards in:
+        <div class="dishes menu-list"> ... </div>
+    The eyebrow, h3 and intro paragraph stay OUTSIDE the wrapper.
+  - Bonus: wrap the "Our menu" h2 and the paragraph under it in
+        <section class="hero hero-menu"> ... </section>
+
+
+================================
+5. RESERVATIONS PAGE: reservations.html (Sunday, then homework)
+================================
+  - Wrap the <form> AND the <aside> together in
+        <div class="booking"> ... </div>
+  - Bonus: wrap the "Book your table" h2 and the paragraph under it
+    in   <section class="hero hero-reserve"> ... </section>
+
+
+================================
+6. THE NEW LOOK: HOVER, FOCUS AND THE QUOTE (Saturday)
+================================
+  Buttons on hover       background dark red #8b2a1f
+                         (both .btn and button)
+  Nav links on hover     red #c0392b
+  Footer links on hover  gold #d4a574
+  Dish cards on hover    border turns red #c0392b
+  Boxes on focus         input, select, textarea:
+                         2px solid red outline, red border
+  Guest quote            a big curly quote mark above it, made with
+                         blockquote::before. Content "\201C",
+                         red, 4rem, Playfair Display, line height 1
+
+
+================================
+7. THE HERO (Saturday)
+================================
+  Where           the first section on the home page (class="hero")
+  Space inside    4rem top and bottom, 1.5rem left and right
+                  (6rem and 3rem on wider screens)
+  Corners         rounded 18px
+  Photo           images/hero-home.jpg, fills the box (cover),
+                  kept centred
+  Dark layer      rgba(26, 26, 26, 0.65) over the photo
+  Text            white, centred. Heading white, paragraph #f3f4f6,
+                  eyebrow gold #d4a574
+  Outline button  "Reserve a table": no background (transparent),
+                  2px solid white border. On hover: white
+                  background, ink #1a1a1a text
+  Other pages     hero-about.jpg, hero-menu.jpg, hero-reserve.jpg
+                  (same look, different photo)
+
+
+================================
+8. POSITIONING (Saturday)
+================================
+  Header    sticks to the top of the screen when you scroll.
+            Distance from the top: 0. Stays above everything
+            else: z-index 10
+  Dish tag  pinned to the top-left corner of its card,
+            2rem from the top and 2rem from the left.
+            The card is the box it measures from.
+            Look: red pill. Padding 4px 12px, rounded 20px,
+            white text, 0.75rem, bold 600, capitals,
+            letter-spacing 1px, no margin
+
+
+================================
+9. LAYOUT WITH FLEXBOX (Saturday and Sunday)
+================================
+  Header         logo, name and nav in one row, lined up in the
+                 middle, gap 1rem. Logo 48px by 48px. h1: no margin.
+                 Nav pushed to the right (margin-left: auto).
+                 Padding 1rem 2rem (phones: 0.75rem 1rem)
+  Nav links      in a row, gap 1.25rem, no bullets, no margin,
+                 no padding
+  Dish cards     side by side, gap 1.5rem, and they wrap.
+                 Each card: grow 1, shrink 1, starts at 240px
+                 (menu page: starts at 300px, two per row)
+  Photos         never squashed: height auto on every img
+  Story          photo and text side by side, centred, gap 2rem.
+                 The photo never shrinks (flex-shrink 0),
+                 rounded 18px
+  Numbers band   four in a row, spaced around, gap 1.5rem, wraps.
+                 Dark ink background, padding 2rem 1rem,
+                 rounded 18px, no bullets, centred text.
+                 Each item starts at 120px, light grey #d1d5db.
+                 The numbers: on their own line, gold, Playfair
+                 Display, 2.5rem
+  Footer         four columns, gap 2rem, wraps, no wider than
+                 900px, centred. Each column starts at 180px.
+                 Column headings: no top margin
+  Booking        form and hours side by side, wraps, lined up at
+                 the top, gap 2rem. Form: grow 2, starts at 400px.
+                 Hours: grow 1, starts at 250px. No margin under
+                 the form
+
+
+================================
+10. PHONES FIRST (Sunday)
+================================
+  Breakpoint     ONE: 768px. Your normal rules are for phones.
+                 Wider screens go in @media (min-width: 768px),
+                 at the very BOTTOM of styles.css
+
+                 PHONE (normal rules)        768px AND WIDER
+  Headings h2    1.75rem                     2.25rem
+  Header         wraps, centred              one row, from the left
+  Nav            full width, links centred   width auto, on the right
+  Story          stacked (column)            side by side (row)
+  Hero padding   4rem 1.5rem                 6rem 3rem
+  Footer text    centred                     left
+  Cards, footer  wrap on their own: nothing to add
+  and booking
+
+
+================================
+11. A CHANGE FROM MAMA (Saturday)
+================================
+"Customers keep asking for the photos to be bigger. And put my
+dishes side by side, like a real menu."
