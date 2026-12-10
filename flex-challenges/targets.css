@@ -1,0 +1,67 @@
+/* Don't edit this file. It draws the targets, the boxes and the colours. */
+
+body{margin:0;padding:1.5rem;background:#fff8f0;color:#1a1a1a;font-family:Arial,sans-serif;line-height:1.5}
+h1{margin-top:0;color:#c0392b}
+.challenge{margin-bottom:2.5rem;padding:1.5rem;background:#fff;border:1px solid #ece3d4;border-radius:18px}
+.challenge h2{margin:0 0 .25rem}
+.challenge p{margin:0 0 1rem;color:#6b7280}
+.label{margin:.75rem 0 .25rem;font-size:.8rem;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#c0392b}
+.area{padding:.75rem;border:2px dashed #d4a574;border-radius:10px;min-height:60px}
+.area .item,.area .logo,.area .links{border:2px solid #fff;padding:.75rem 1rem;border-radius:8px;background:#1a1a1a;color:#fff;text-align:center}
+.area .links span{margin:0 .5rem}
+.area .photo{background:#c0392b}
+.centre-yours,.centre-target{height:200px}
+
+.nav-target {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.centre-target {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.three-target {
+  display: flex;
+  gap: 1rem;
+}
+.three-target .item {
+  flex: 1;
+}
+
+.wrap-target {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.wrap-target .item {
+  flex: 1 1 150px;
+}
+
+.foot-target {
+  display: flex;
+  gap: 1rem;
+}
+.foot-target .item {
+  flex: 1;
+}
+.foot-target .item:first-child {
+  flex: 2;
+}
+
+.story-target {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .story-target {
+    flex-direction: row;
+  }
+}
+.story-target .photo {
+  flex: 0 0 150px;
+}
